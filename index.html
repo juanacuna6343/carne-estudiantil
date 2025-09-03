@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Generador de Carnet Estudiantil - UNIMINUTO</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎓 GENERADOR DE CARNET ESTUDIANTIL</h1>
+            <p>CORPORACIÓN UNIVERSITARIA MINUTO DE DIOS - UNIMINUTO</p>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h2>📋 DATOS DEL ESTUDIANTE</h2>
+                
+                <div class="form-group">
+                    <label for="nombres">Nombres *</label>
+                    <input type="text" id="nombres" placeholder="Ingrese los nombres completos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="apellidos">Apellidos *</label>
+                    <input type="text" id="apellidos" placeholder="Ingrese los apellidos completos" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="documento">Documento de Identidad *</label>
+                    <input type="text" id="documento" placeholder="Número de documento" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="programa">Programa Académico *</label>
+                    <input type="text" id="programa" placeholder="Nombre del programa académico" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="codigo">Código Estudiante *</label>
+                    <input type="text" id="codigo" placeholder="Código institucional" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="semestre">Semestre</label>
+                    <select id="semestre">
+                        <option value="1">Primer Semestre</option>
+                        <option value="2">Segundo Semestre</option>
+                        <option value="3">Tercer Semestre</option>
+                        <option value="4">Cuarto Semestre</option>
+                        <option value="5">Quinto Semestre</option>
+                        <option value="6">Sexto Semestre</option>
+                        <option value="7">Séptimo Semestre</option>
+                        <option value="8">Octavo Semestre</option>
+                        <option value="9">Noveno Semestre</option>
+                        <option value="10">Décimo Semestre</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="camera-section">
+                <h2>📸 FOTOGRAFÍA DEL ESTUDIANTE</h2>
+                
+                <div class="camera-container">
+                    <video id="video" autoplay playsinline></video>
+                    <canvas id="canvas"></canvas>
+                    <img id="photoPreview" alt="Foto capturada">
+                    <div class="placeholder" id="placeholder">
+                        <div style="font-size: 3em; margin-bottom: 10px;">📷</div>
+                        <div>Selecciona una opción<br>para agregar fotografía</div>
+                    </div>
+                </div>
+
+                <div class="button-group">
+                    <button class="btn btn-primary" onclick="startCamera()">🎥 Iniciar Cámara</button>
+                    <button class="btn btn-secondary" onclick="capturePhoto()">📷 Capturar</button>
+                    <button class="btn btn-warning" onclick="loadFromFile()">📁 Cargar Imagen</button>
+                    <button class="btn btn-danger" onclick="clearPhoto()">🗑️ Limpiar</button>
+                </div>
+
+                <input type="file" id="fileInput" class="file-input" accept="image/*" onchange="handleFileSelect(event)">
+            </div>
+
+            <div class="generate-section">
+                <div id="preview-carnet" class="preview-carnet">
+                    <div class="logo-uniminuto">UNIMINUTO</div>
+                    <div class="carnet-title">CARNET ESTUDIANTIL</div>
+                    <div class="student-photo" id="preview-photo"></div>
+                    <div class="student-info">
+                        <div class="info-line"><span class="info-label">NOMBRES:</span> <span id="preview-nombres"></span></div>
+                        <div class="info-line"><span class="info-label">APELLIDOS:</span> <span id="preview-apellidos"></span></div>
+                        <div class="info-line"><span class="info-label">DOCUMENTO:</span> <span id="preview-documento"></span></div>
+                        <div class="info-line"><span class="info-label">CÓDIGO:</span> <span id="preview-codigo"></span></div>
+                        <div class="info-line"><span class="info-label">PROGRAMA:</span> <span id="preview-programa"></span></div>
+                        <div class="info-line"><span class="info-label">SEMESTRE:</span> <span id="preview-semestre"></span></div>
+                    </div>
+                    <div class="qr-code" id="static-qr"></div>
+                    <div class="qr-container">
+                        <canvas id="qrCanvas"></canvas>
+                    </div>
+                </div>
+
+                <button class="btn btn-generate" onclick="generatePDF()">
+                    🎓 GENERAR CARNET PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="alerts"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/qrcode@1.5.1/build/qrcode.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
